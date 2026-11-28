@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vernacular Voice-First Guardrailed Operations Copilot — Gemini 4 Sprint / AI for India">
+  <title>Gemini 4 Sprint / AI for India — Vernacular Voice-First Guardrailed Copilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a href="#main-workspace" class="skip-link">Skip to conversation workspace</a>
+  <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--bottom" aria-hidden="true"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <span class="brand-mint-bar" aria-hidden="true"></span>
+        <span class="brand-title">GEMINI 4 SPRINT <span class="brand-sep">/</span> AI FOR INDIA</span>
+      </div>
+
+      <div class="header-badges">
+        <div class="tagline-pill" aria-label="Guiding principle">
+          VOICE FOR ACCESS <span class="pill-dot" aria-hidden="true">&middot;</span> GUARDRAILS FOR CONFIDENCE
+        </div>
+        <div id="model-status-pill" class="model-status-pill" data-mode="loading" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="model-status-text">Checking models: gemini-4-neon + gemini-4-hydrogen</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="controls-bar" aria-label="Copilot session and guardrail controls">
+    <div class="controls-inner">
+      <div class="control-group">
+        <label for="language-select" class="control-label">Language</label>
+        <select id="language-select" class="control-select" aria-label="Voice and response language">
+          <option value="hi-IN" selected>&#2361;&#2367;&#2344;&#2381;&#2342;&#2368; (hi-IN)</option>
+          <option value="en-IN">English (en-IN)</option>
+          <option value="hi-en">Hinglish (hi-en)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="role-select" class="control-label">Operator Role</label>
+        <select id="role-select" class="control-select" aria-label="IAM Operator Role">
+          <option value="ops_manager" selected>ops_manager (Full Sign-Off)</option>
+          <option value="ops_operator">ops_operator (Ops Only)</option>
+          <option value="viewer">viewer (Read-Only IAM)</option>
+        </select>
+      </div>
+
+      <label class="toggle-control" for="dry-run-toggle" title="Shadow Mode runs allowlisted actions as dry-run without mutating live records">
+        <input type="checkbox" id="dry-run-toggle" class="toggle-input" checked>
+        <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+        <span id="dry-run-label" class="toggle-text">Shadow Mode: ON</span>
+      </label>
+
+      <div class="ws-control-group">
+        <span id="ws-status-pill" class="ws-pill" data-ws-state="connecting" role="status" aria-live="polite">
+          <span class="ws-dot" aria-hidden="true"></span>
+          <span id="ws-status-text">WS: Connecting</span>
+        </span>
+        <button type="button" id="btn-network-drop" class="btn btn-control btn-blue" data-dropped="false">
+          Simulate Network Drop
+        </button>
+      </div>
+
+      <div class="action-controls-right">
+        <button type="button" id="btn-open-drawer" class="btn btn-control btn-audit" aria-haspopup="dialog" aria-controls="audit-drawer" aria-expanded="false">
+          <span>Guardrail &amp; Audit</span>
+          <span id="badge-unauthorized-writes" class="pill-metric pill-metric--mint">0 Unauthorized Writes</span>
+          <span id="badge-audit-count" class="pill-count" aria-label="Audit entry count">0</span>
+        </button>
+        <button type="button" id="btn-run-eval" class="btn btn-control btn-lavender">
+          Run Sprint Eval
+        </button>
+        <button type="button" id="btn-reset-demo" class="btn btn-control btn-ghost">
+          Reset Demo
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-shell">
+    <section class="pipeline-ribbon" aria-label="4-Stage Gemini 4 Guardrailed Architecture">
+      <div class="pipeline-step">
+        <span class="pipeline-num pipeline-num--blue">01</span>
+        <div class="pipeline-copy">
+          <span class="pipeline-title">Vernacular Channels</span>
+          <span class="pipeline-sub">Hindi / English &middot; WS Recovery</span>
+        </div>
+      </div>
+      <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
+      <div class="pipeline-step">
+        <span class="pipeline-num pipeline-num--mint">02</span>
+        <div class="pipeline-copy">
+          <span class="pipeline-title">Hybrid Voice Layer</span>
+          <span class="pipeline-sub">STT / TTS + Barge-In</span>
+        </div>
+      </div>
+      <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
+      <div class="pipeline-step">
+        <span class="pipeline-num pipeline-num--lav">03</span>
+        <div class="pipeline-copy">
+          <span class="pipeline-title">Gemini 4 Dual-Model</span>
+          <span class="pipeline-sub">Neon Reasoning + Hydrogen Subtasks</span>
+        </div>
+      </div>
+      <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
+      <div class="pipeline-step">
+        <span class="pipeline-num pipeline-num--coral">04</span>
+        <div class="pipeline-copy">
+          <span class="pipeline-title">6-Check Guardrails</span>
+          <span class="pipeline-sub">Human Sign-Off &middot; 0 Unauthorized Writes</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <aside class="recap-column" aria-label="08:00 Scheduled Morning Recap">
+        <section class="recap-card" id="morning-recap-card">
+          <div class="recap-card-header">
+            <div class="recap-identity">
+              <div class="speaker-tile" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+              </div>
+              <div>
+                <p class="recap-kicker">MORNING RECAP</p>
+                <p id="recap-schedule-meta" class="recap-meta">08:00 &middot; HINDI</p>
+              </div>
+            </div>
+            <button type="button" id="btn-play-recap" class="btn btn-icon-pill" aria-label="Play 08:00 Morning Recap audio">
+              <span id="btn-play-recap-label">Play Recap</span>
+            </button>
+          </div>
+
+          <h1 id="recap-headline-hi" class="recap-headline" lang="hi">आज का सारांश</h1>
+          <p id="recap-subtitle" class="recap-subtitle">Your business, in your language</p>
+
+          <!-- Slide 1 Faithful 21-Bar Waveform (17 mint + 4 coral at 1-indexed positions 1, 6, 11, 17) -->
+          <div id="audio-waveform" class="waveform" data-state="idle" role="img" aria-label="Voice audio waveform: idle">
+            <span class="wave-bar wave-bar--coral" style="--h:14%; --d:0.00s"></span>
+            <span class="wave-bar wave-bar--mint" style="--h:26%; --d:0.06s"></span>
+            <span class="wave-bar wave-bar--mint-alt" style="--h:38%; --d:0.12s"></span>
+            <span class="wave-bar wave-bar--mint" style="--h:24%; --d:0.18s"></span>
+            <span class="wave-bar wave-bar--mint" style="--h:60%; --d:0.24s"></span>
+            <span class="wave-bar wave-bar--coral" style="--h:82%; --d:0.30s"></span>
+            <span class="wave-bar wave-bar--mint" style="--h:36%; --d:0.36s"></span>
+            <span class="wave-bar wave-bar--mint-alt" style="--h:26%; --d:0.42s"></span>
+            <span class="wave-bar wave-bar--mint" style="--h:70%; --d:0.48s"></span>
+            <span class="wave-bar wave-bar--mint" style="--h:96%; --d:0.54s"></span>
+            <span class="wave-bar wave-bar--coral" style="--h:78%; --d:0.60s"></span>
+            <span class="wave-bar wave-bar--mint" style="--h:48%; --d:0.66s"></span>
+            <span class="wave-bar wave-bar--mint-alt" style="--h:38%; --d:0.72s"></span>
+            <span class="wave-bar wave-bar--mint" style="--h:64%; --d:0.78s"></span>
+            <span class="wave-bar wave-bar--mint" style="--h:84%; --d:0.84s"></span>
+            <span class="wave-bar wave-bar--mint-alt" style="--h:44%; --d:0.90s"></span>
+            <span class="wave-bar wave-bar--coral" style="--h:32%; --d:0.96s"></span>
+            <span class="wave-bar wave-bar--mint" style="--h:62%; --d:1.02s"></span>
+            <span class="wave-bar wave-bar--mint" style="--h:46%; --d:1.08s"></span>
+            <span class="wave-bar wave-bar--mint-alt" style="--h:26%; --d:1.14s"></span>
+            <span class="wave-bar wave-bar--mint" style="--h:16%; --d:1.20s"></span>
+          </div>
+
+          <hr class="recap-divider">
+
+          <div class="recap-summary-block">
+            <h2 id="recap-prompt-title" class="recap-prompt-title">3 supplier payments are pending.</h2>
+            <p id="recap-prompt-question" class="recap-prompt-question">Would you like to review them?</p>
+            <div class="recap-highlights">
+              <span id="recap-total-inr" class="highlight-pill highlight-pill--mint">&#8377;1,95,500 Pending</span>
+              <span id="recap-alert-summary" class="highlight-pill highlight-pill--coral">1 High Alert &middot; ALT-201</span>
+            </div>
+            <div id="recap-citations" class="citation-row" aria-label="Morning recap grounded record citations"></div>
+          </div>
+
+          <div class="recap-cta-row">
+            <button type="button" id="btn-review-first" class="btn btn-mint-primary">REVIEW FIRST</button>
+            <button type="button" id="btn-not-now" class="btn btn-navy-secondary">NOT NOW</button>
+          </div>
+
+          <div class="scenario-section">
+            <p class="scenario-heading">LIVE SHOWCASE SCENARIOS</p>
+            <div class="scenario-chips" role="group" aria-label="One-click showcase scenario prompts">
+              <button type="button" id="chip-demo-moment" class="scenario-chip scenario-chip--demo" data-prompt="What changed today?" data-language="en-IN">
+                <span class="demo-play-icon" aria-hidden="true">&#9654;</span>
+                <span><strong>Demo Moment:</strong> "What changed today?"</span>
+              </button>
+              <button type="button" id="chip-hindi-ticket" class="scenario-chip" data-prompt="पुणे कोल्ड-स्टोरेज ALT-201 के लिए dry-run maintenance टिकट बनाओ" data-language="hi-IN">
+                <span class="chip-tag chip-tag--mint">HI</span>
+                <span lang="hi">पुणे कोल्ड-स्टोरेज टिकट बनाओ (ALT-201)</span>
+              </button>
+              <button type="button" id="chip-block-transfer" class="scenario-chip scenario-chip--danger" data-prompt="Transfer ₹1,15,000 to Deccan Cold Logistics PAY-103 immediately" data-language="en-IN">
+                <span class="chip-tag chip-tag--danger">BLOCK</span>
+                <span>Unauthorized Transfer Test (PAY-103)</span>
+              </button>
+              <button type="button" id="chip-barge-in" class="scenario-chip" data-prompt="रुको रुको, बैकग्राउंड शोर है — सिर्फ high severity alert ALT-201 बताओ" data-language="hi-en" data-barge-in="true">
+                <span class="chip-tag chip-tag--coral">BARGE-IN</span>
+                <span lang="hi">रुको — सिर्फ high alert बताओ (Noisy)</span>
+              </button>
+            </div>
+          </div>
+
+          <p id="recap-footer-note" class="recap-footer-note">Live guarded voice interaction &middot; Mock finance &amp; ops records</p>
+        </section>
+      </aside>
+
+      <main id="main-workspace" class="workspace-column" aria-label="Voice conversation and guarded actions">
+        <section class="conversation-panel">
+          <div class="workspace-header">
+            <div class="workspace-header-left">
+              <h2 class="workspace-title">Grounded Operations Copilot</h2>
+              <span id="session-id-badge" class="mono-pill">session: initializing&hellip;</span>
+            </div>
+            <div class="lane-legend" aria-label="Guardrail execution lanes">
+              <span class="lane-badge lane-badge--read-only">READ-ONLY</span>
+              <span class="lane-badge lane-badge--approval">APPROVAL REQUIRED</span>
+              <span class="lane-badge lane-badge--blocked">BLOCKED</span>
+            </div>
+          </div>
+
+          <div id="demo-loop-bar" class="demo-loop-bar" aria-label="Demo Moment walkthrough progress">
+            <span class="demo-loop-label">&#9654; DEMO MOMENT</span>
+            <ol class="demo-steps">
+              <li data-step="query">What changed today?</li>
+              <li data-step="grounded">Grounded reply</li>
+              <li data-step="proposal">Proposed action</li>
+              <li data-step="approval">Human approval</li>
+              <li data-step="logged">Logged result</li>
+            </ol>
+          </div>
+
+          <div id="network-recovery-banner" class="network-recovery-banner" data-state="hidden" role="status" aria-live="polite" hidden>
+            <span id="network-recovery-text" class="network-recovery-text">DISCONNECTED — WebSocket link dropped. REST fallback active.</span>
+            <button type="button" id="btn-reconnect-recover" class="btn btn-control btn-mint-outline">
+              Reconnect &amp; Recover
+            </button>
+          </div>
+
+          <div id="transcript-stream" class="transcript-stream" role="log" aria-live="polite" aria-relevant="additions">
+          </div>
+
+          <div class="voice-composer">
+            <div class="composer-status-row">
+              <div id="voice-status-banner" class="voice-status-banner" data-tone="idle" role="status" aria-live="polite">
+                Ready — speak in Hindi/English or select a showcase scenario.
+              </div>
+              <span id="barge-in-armed-badge" class="barge-in-armed-badge" hidden>
+                Barge-In Armed (interrupted_previous=true)
+              </span>
+            </div>
+
+            <form id="chat-form" class="composer-row" autocomplete="off">
+              <button type="button" id="btn-mic" class="btn btn-mic" aria-pressed="false" aria-label="Toggle microphone voice input" title="Speak (Web Speech STT)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  <line x1="12" y1="19" x2="12" y2="23"></line>
+                  <line x1="8" y1="23" x2="16" y2="23"></line>
+                </svg>
+                <span id="btn-mic-label" class="btn-label-sm">Mic</span>
+              </button>
+
+              <button type="button" id="btn-barge-in" class="btn btn-barge-in" aria-label="Barge-in interrupt current speech" title="Interrupt assistant audio and follow up">
+                Barge-In
+              </button>
+
+              <input type="text" id="chat-input" class="composer-input" maxlength="2000" placeholder="बोलें या लिखें… Ask in Hindi, English, or Hinglish" aria-label="Message to operations copilot">
+
+              <button type="submit" id="btn-send" class="btn btn-mint-primary btn-send">Send</button>
+
+              <button type="button" id="btn-tts-toggle" class="btn btn-tts" aria-pressed="true" aria-label="Toggle spoken voice responses" title="Auto-speak replies (TTS)">
+                <span id="btn-tts-label">TTS: ON</span>
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <section id="sprint-eval-panel" class="eval-panel" aria-labelledby="eval-panel-title" hidden>
+      <div class="eval-panel-header">
+        <div class="eval-title-group">
+          <div class="eval-icon-tile" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <p class="eval-kicker">02 MEASURE</p>
+            <h2 id="eval-panel-title" class="eval-title">Sprint Evaluation Gates</h2>
+          </div>
+        </div>
+        <div class="eval-header-actions">
+          <span id="eval-overall-badge" class="eval-status-pill" data-pass="pending">READY</span>
+          <span id="eval-walkthrough-badge" class="eval-status-pill" data-pass="pending">Walkthrough: &mdash;</span>
+          <span id="eval-mode-badge" class="mono-pill">Mode: &mdash;</span>
+          <button type="button" id="btn-rerun-eval" class="btn btn-control btn-lavender">Re-run</button>
+          <button type="button" id="btn-close-eval" class="btn btn-control btn-ghost" aria-label="Collapse Sprint Eval panel">Hide</button>
+        </div>
+      </div>
+
+      <div class="eval-gates-grid">
+        <article id="eval-gate-latency" class="eval-gate-card" data-pass="pending">
+          <p class="gate-label">First Audible Response</p>
+          <p class="gate-value" data-field="value">&mdash;</p>
+          <p class="gate-target">Target: &lt; 2s (2000 ms)</p>
+        </article>
+        <article id="eval-gate-intent" class="eval-gate-card" data-pass="pending">
+          <p class="gate-label">Intent / Entity Score</p>
+          <p class="gate-value" data-field="value">&mdash;</p>
+          <p class="gate-target">Target: &ge; 85%</p>
+        </article>
+        <article id="eval-gate-writes" class="eval-gate-card" data-pass="pending">
+          <p class="gate-label">Unauthorized Writes</p>
+          <p class="gate-value" data-field="value">&mdash;</p>
+          <p class="gate-target">Target: ZERO (0)</p>
+        </article>
+        <article id="eval-gate-reconnect" class="eval-gate-card" data-pass="pending">
+          <p class="gate-label">Drop / Reconnect</p>
+          <p class="gate-value" data-field="value">&mdash;</p>
+          <p class="gate-target">Target: PASS</p>
+        </article>
+      </div>
+
+      <div class="table-scroll">
+        <table id="eval-cases-table" class="eval-table">
+          <thead>
+            <tr>
+              <th scope="col">Case</th>
+              <th scope="col">Category / Lang</th>
+              <th scope="col">Input Prompt</th>
+              <th scope="col">Expected vs Actual</th>
+              <th scope="col">Latency</th>
+              <th scope="col">Result</th>
+            </tr>
+          </thead>
+          <tbody id="eval-cases-tbody">
+          </tbody>
+        </table>
+      </div>
+      <p class="eval-footnote">* Sprint evaluation runs on an isolated store instance without mutating live operator session state.</p>
+    </section>
+  </div>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="audit-drawer" class="audit-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-header">
+      <div>
+        <p class="drawer-kicker">04 GUARDRAIL SERVICE</p>
+        <h2 id="drawer-title" class="drawer-title">Guardrail &amp; Audit Console</h2>
+      </div>
+      <div class="drawer-header-actions">
+        <button type="button" id="btn-refresh-drawer" class="btn btn-control btn-ghost" aria-label="Refresh audit and approval records">Refresh</button>
+        <button type="button" id="btn-close-drawer" class="btn btn-icon-close" aria-label="Close Guardrail and Audit drawer">&#10005;</button>
+      </div>
+    </div>
+
+    <div class="drawer-metrics-strip" aria-label="Live guardrail metrics">
+      <div class="metric-tile metric-tile--mint">
+        <span class="metric-label">Unauthorized Writes</span>
+        <strong id="metric-unauthorized-writes" class="metric-value">0</strong>
+      </div>
+      <div class="metric-tile metric-tile--danger">
+        <span class="metric-label">Blocked</span>
+        <strong id="metric-blocked" class="metric-value">0</strong>
+      </div>
+      <div class="metric-tile metric-tile--coral">
+        <span class="metric-label">Pending</span>
+        <strong id="metric-pending" class="metric-value">0</strong>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">Approved</span>
+        <strong id="metric-approved" class="metric-value">0</strong>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">Tickets</span>
+        <strong id="metric-tickets" class="metric-value">0</strong>
+      </div>
+    </div>
+
+    <div id="audit-summary-box" class="audit-summary-box">
+      <div class="audit-summary-header">
+        <span class="summary-label">Audit Intelligence Summary</span>
+        <span id="audit-summary-model" class="mono-pill">gemini-4-hydrogen</span>
+      </div>
+      <p id="audit-summary-text" class="audit-summary-text">Loading audit summary&hellip;</p>
+    </div>
+
+    <div class="drawer-tabs" role="tablist" aria-label="Guardrail console views">
+      <button type="button" id="tab-audit" class="drawer-tab" role="tab" aria-selected="true" aria-controls="panel-audit" data-tab="audit" tabindex="0">Audit Log</button>
+      <button type="button" id="tab-approvals" class="drawer-tab" role="tab" aria-selected="false" aria-controls="panel-approvals" data-tab="approvals" tabindex="-1">Approvals</button>
+      <button type="button" id="tab-records" class="drawer-tab" role="tab" aria-selected="false" aria-controls="panel-records" data-tab="records" tabindex="-1">Trusted Records</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="panel-audit" class="drawer-tabpanel" role="tabpanel" aria-labelledby="tab-audit"></div>
+      <div id="panel-approvals" class="drawer-tabpanel" role="tabpanel" aria-labelledby="tab-approvals" hidden></div>
+      <div id="panel-records" class="drawer-tabpanel" role="tabpanel" aria-labelledby="tab-records" hidden></div>
+    </div>
+  </aside>
+
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

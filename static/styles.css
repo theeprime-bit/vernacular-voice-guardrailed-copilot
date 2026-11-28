@@ -729,6 +729,144 @@ select {
   flex-shrink: 0;
 }
 
+/* Collapsible Judge & Reviewer Quick-Test Guide */
+.judge-guide {
+  border-radius: var(--radius-lg);
+  background: linear-gradient(90deg, rgba(20, 44, 62, 0.72) 0%, rgba(17, 28, 53, 0.84) 100%);
+  border: 1px solid var(--tint-mint-border);
+  box-shadow: 0 8px 24px rgba(2, 6, 18, 0.28);
+  overflow: hidden;
+}
+
+.judge-guide-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: var(--text-high);
+  user-select: none;
+}
+
+.judge-guide-summary::-webkit-details-marker {
+  display: none;
+}
+
+.judge-guide-summary:hover {
+  background: rgba(69, 223, 201, 0.06);
+}
+
+.judge-pill {
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--tint-mint);
+  border: 1px solid var(--tint-mint-border);
+  color: var(--accent-mint);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+.judge-summary-text {
+  flex: 1 1 280px;
+  color: var(--text-secondary);
+}
+
+.judge-summary-text strong {
+  color: var(--text-primary);
+}
+
+.judge-toggle-hint {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent-mint);
+  white-space: nowrap;
+}
+
+.judge-guide[open] .judge-toggle-hint {
+  opacity: 0.75;
+}
+
+.judge-guide-body {
+  padding: 0 16px 14px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.judge-steps-grid {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.judge-step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(11, 21, 44, 0.76);
+  border: 1px solid var(--border-subtle);
+}
+
+.judge-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--tint-mint);
+  border: 1px solid var(--tint-mint-border);
+  color: var(--accent-mint);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.judge-step-card strong {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.judge-step-card p {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.judge-step-card code {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent-coral);
+}
+
+.judge-guide-note {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.judge-guide-note strong {
+  color: var(--text-high);
+}
+
 .workspace-grid {
   display: grid;
   grid-template-columns: minmax(365px, 425px) minmax(0, 1fr);
@@ -2310,6 +2448,10 @@ select {
     display: none;
   }
 
+  .judge-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .workspace-grid {
     grid-template-columns: 1fr;
   }
@@ -2336,7 +2478,8 @@ select {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .eval-gates-grid {
+  .eval-gates-grid,
+  .judge-steps-grid {
     grid-template-columns: 1fr;
   }
 

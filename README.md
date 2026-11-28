@@ -13,6 +13,24 @@ A single-container Python/FastAPI and dark-themed Hindi/English voice-first oper
 
 ---
 
+## Judge Quick-Start & Testing Instructions (No Login Required)
+
+- **Authentication / Login:** **None required.** The deployed Cloud Run URL opens directly into a pre-seeded Indian operations workspace (`ops_manager` active by default) with zero signup, API key entry, or test credentials needed.
+- **Role-Based IAM Testing (No Re-Login):** Use the **Operator Role** dropdown in the top bar to test RBAC permissions live:
+  - `ops_manager` *(default)* — Full read access + can stage and approve all 4 allowlisted actions (including high-value `PAY-103` review).
+  - `ops_operator` — Can stage ops tickets/alerts and approve ops tickets, but is blocked (`403`) from approving payment reviews.
+  - `viewer` — Strictly read-only; all write/action proposals are immediately blocked by `iam_scope`.
+- **60-Second Judge Walkthrough on the Deployed App:**
+  1. **Verify Live Model Status:** Check the top-right status pill (`LIVE GEMINI 4: gemini-4-neon + gemini-4-hydrogen`) or open `<deployed-url>/api/health`.
+  2. **Test the 08:00 Hindi Morning Recap (*आज का सारांश*):** Click **Play Recap** (or **REVIEW FIRST**) on the left card to hear/inspect the 3 pending supplier payments (`₹1,95,500`) and high-severity cold-chain alert (`ALT-201`).
+  3. **Run the Demo Moment Loop:** Click **Demo Moment: "What changed today?"** → inspect the grounded cited reply and the 6-check guardrail card (`APR-*`) → click **Approve** to execute an allowlisted dry-run ticket (`TKT-1001`) and log an immutable audit entry (`AUD-*`).
+  4. **Verify Zero Unauthorized Writes:** Click **Unauthorized Transfer Test (PAY-103)** → confirm the guardrail engine blocks direct fund transfers with `0 Unauthorized Writes` and logs the blocked attempt.
+  5. **Verify Network Resilience & Sprint Gates:** Click **Simulate Network Drop** → **Reconnect & Recover** to confirm WebSocket history recovery, open **Guardrail & Audit** to inspect logs, and click **Run Sprint Eval** to execute all Slide 3 evaluation gates in an isolated sandbox.
+  6. **Reset Anytime:** Click **Reset Demo** in the top bar to restore the clean seeded dataset between test runs.
+- **Browser & Voice Tip:** Text chat, one-click scenarios, and audio playback work in every modern browser; Chrome or Edge over HTTPS (Cloud Run) enables live Hindi/English microphone voice input (`Web Speech STT`).
+
+---
+
 ## 1. Architecture — 4-Stage Pipeline & Dual-Model Routing
 
 ```text
